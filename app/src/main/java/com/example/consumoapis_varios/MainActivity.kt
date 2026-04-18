@@ -11,22 +11,29 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.consumoapis_varios.data.MockDataSource
+import com.example.consumoapis_varios.repository.GameRepository
 import com.example.consumoapis_varios.ui.theme.ConsumoApis_VariosTheme
-import com.example.consumoapis_varios.view.HomeView
-import com.example.consumoapis_varios.viewmodel.GamesViewModel
+import com.example.consumoapis_varios.view.GameScreen
+//import com.example.consumoapis_varios.view.HomeView
+//import com.example.consumoapis_varios.viewmodel.GamesViewModel
+import com.example.consumoapis_varios.viewmodel.GamesViewModelMock
 import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
+//@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     @SuppressLint("ViewModelConstructorInComposable")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val viewModel : GamesViewModel by viewModels()
+      //  val viewModel : GamesViewModel by viewModels()
+        val repository = GameRepository(MockDataSource())
+        val viewModel = GamesViewModelMock(repository)
         enableEdgeToEdge()
         setContent {
             ConsumoApis_VariosTheme {
-                Log.d("GamesViewModel", "onCreate: ")
-                HomeView(viewModel)
+                GameScreen(viewModel)
+               // Log.d("GamesViewModel", "onCreate: ")
+              //  HomeView(viewModel)
 
             }
         }

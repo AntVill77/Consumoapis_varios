@@ -10,6 +10,7 @@ import jakarta.inject.Singleton
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
+/*
 @Module
 @InstallIn(SingletonComponent::class)
 object AppModule{
@@ -27,4 +28,4 @@ object AppModule{
     fun provideApiService(retrofit: Retrofit): ApiService {
         return retrofit.create(ApiService::class.java)
     }
-}
+}*/

@@ -20,9 +20,9 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
-import com.example.consumoapis_varios.viewmodel.GamesViewModel
+//import com.example.consumoapis_varios.viewmodel.GamesViewModel
 
-@SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
+/*@SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
 fun HomeView(viewModel: GamesViewModel){
     val games by viewModel.games.collectAsState()
@@ -55,4 +55,4 @@ fun HomeView(viewModel: GamesViewModel){
         }
     }
 
-}
+}*/
