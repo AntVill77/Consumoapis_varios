@@ -1,15 +1,13 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.hilt)
+    alias(libs.plugins.ksp)
 }
 
 android {
     namespace = "com.example.consumoapis_varios"
-    compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
-    }
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.example.consumoapis_varios"
@@ -48,6 +46,24 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
+
+    // Hilt
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
+
+    //Navigation
+    implementation("androidx.navigation:navigation-compose:2.9.7")
+
+    // Swipe
+    implementation ("me.saket.swipe:swipe:1.3.0")
+
+    // Retrofit
+    implementation ("com.squareup.retrofit2:converter-gson:3.0.0")
+
+    //Coil
+    implementation ("io.coil-kt:coil-compose:2.7.0")
+
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
